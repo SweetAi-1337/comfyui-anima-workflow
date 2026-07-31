@@ -62,7 +62,7 @@ RUN for dir in */; do \
     done
 
 # Пин версии torch делаем В САМОМ КОНЦЕ, чтобы никакая нода не могла её переопределить
-RUN pip install --no-cache-dir --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu124
+RUN pip install --no-cache-dir --force-reinstall torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
 
 WORKDIR /ComfyUI
 
