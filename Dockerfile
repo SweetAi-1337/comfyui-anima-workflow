@@ -12,7 +12,6 @@ RUN ln -sf /usr/bin/python3 /usr/bin/python
 RUN git clone https://github.com/comfyanonymous/ComfyUI.git /ComfyUI
 WORKDIR /ComfyUI
 RUN pip install --no-cache-dir -r requirements.txt
-RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cu124
 
 RUN git clone https://github.com/ltdrdata/ComfyUI-Manager.git /ComfyUI/custom_nodes/ComfyUI-Manager
 
@@ -61,6 +60,9 @@ RUN for dir in */; do \
         pip install --no-cache-dir -r "${dir}requirements.txt" || true; \
       fi; \
     done
+
+# Пин версии torch делаем В САМОМ КОНЦЕ, чтобы никакая нода не могла её переопределить
+RUN pip install --no-cache-dir --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu124
 
 WORKDIR /ComfyUI
 
