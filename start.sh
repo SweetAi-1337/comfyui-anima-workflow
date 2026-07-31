@@ -206,11 +206,11 @@ if [ -n "$CIVITAI_TOKEN" ]; then
     i=$((i+1))
   done
 
-  download_if_missing "$(civitai_url "https://civitai.com/api/download/models/2560840")" \
+  download_if_missing "$(civitai_url "https://civitai.red/api/download/models/2560840")" \
     "$COMFY/models/loras/anima_turbo_lora.safetensors" || true
-  download_if_missing "$(civitai_url "https://civitai.com/api/download/models/2650553")" \
+  download_if_missing "$(civitai_url "https://civitai.red/api/download/models/2650553")" \
     "$COMFY/models/loras/anima_edit_lora.safetensors" || true
-  download_if_missing "$(civitai_url "https://civitai.com/api/download/models/1313556")" \
+  download_if_missing "$(civitai_url "https://civitai.red/api/download/models/1313556")" \
     "$COMFY/models/ultralytics/bbox/nsfw_detailer.safetensors" || true
 
   if [ -n "$BODY_DETECTOR_URL" ]; then
