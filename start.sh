@@ -3,8 +3,21 @@ set -e
 
 COMFY=/ComfyUI
 
-mkdir -p \
-  "$COMFY/models/checkpoints" \
+# === Network Volume: переносим папку models на постоянное хранилище /workspace ===
+if [ -d /workspace ]; then
+  mkdir -p /workspace/ComfyUI/models
+  if [ ! -L "$COMFY/models" ]; then
+    echo "[volume] Переношу models на Network Volume (/workspace/ComfyUI/models)"
+    rm -rf "$COMFY/models"
+    ln -sfn /workspace/ComfyUI/models "$COMFY/models"
+  else
+    echo "[volume] models уже симлинк на Network Volume, пропускаю"
+  fi
+else
+  echo "[volume] /workspace не найден — работаю без Network Volume (модели будут в Container Disk)"
+fi
+
+mkdir -p "$COMFY/models/checkpoints" \
   "$COMFY/models/checkpoints/special" \
   "$COMFY/models/checkpoints/Illustrious" \
   "$COMFY/models/diffusion_models/Anima" \
